@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vote pour ton animal préféré</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🐾 Vote pour ton animal préféré 🐾</h1>
+        <div class="vote-buttons">
+            <button onclick="vote('chat')" class="btn chat">😺 Chat</button>
+            <button onclick="vote('chien')" class="btn chien">🐶 Chien</button>
+        </div>
+        <div class="results" id="results">
+            <h2>Résultats des votes :</h2>
+            <p id="chat-votes">Chat : 0</p>
+            <p id="chien-votes">Chien : 0</p>
+        </div>
+    </div>
+    <script>
+        function vote(animal) {
+            fetch('/vote/' + animal, { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                    updateResults();
+                });
+        }
+        function updateResults() {
+            fetch('/results')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('chat-votes').innerText = 'Chat : ' + (data.chat || 0);
+                    document.getElementById('chien-votes').innerText = 'Chien : ' + (data.chien || 0);
+                });
+        }
+        setInterval(updateResults, 5000);
+        updateResults();
+    </script>
+</body>
+</html>
